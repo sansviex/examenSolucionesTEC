@@ -1,4 +1,3 @@
-Aquí tienes el código completo del archivo `README.md` listo para que lo copies y pegues directamente en tu VS Code.
 
 ```markdown
 # 🛡️ Proyecto de Esteganografía LSB (Taller 9)
