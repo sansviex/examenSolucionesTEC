@@ -2,7 +2,7 @@ import customtkinter as ctk
 from tkinter import filedialog, messagebox
 from stegano import lsb
 import os
-
+import webbrowser 
 # --- Configuración de la Ventana ---
 ctk.set_appearance_mode("dark")  # Modo oscuro
 ctk.set_default_color_theme("blue")  # Tema de colores
@@ -117,6 +117,14 @@ class AppEsteganografia(ctk.CTk):
             
             if mensaje_extraido:
                 self.txt_resultado.insert("1.0", mensaje_extraido)
+                
+                # --- NUEVA LÓGICA PARA LINKS AQUÍ ---
+                if mensaje_extraido.startswith("http://") or mensaje_extraido.startswith("https://") or mensaje_extraido.startswith("www."):
+                    abrir = messagebox.askyesno("Enlace Detectado", "El mensaje oculto parece ser un enlace web.\n¿Deseas abrirlo en el navegador?")
+                    if abrir:
+                        webbrowser.open(mensaje_extraido)
+                # ------------------------------------
+                
             else:
                 self.txt_resultado.insert("1.0", "[No se encontró ningún mensaje oculto o la imagen fue alterada]")
             
